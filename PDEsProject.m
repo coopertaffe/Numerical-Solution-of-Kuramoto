@@ -3,7 +3,7 @@ clear; close all; clc;
 
 % spacial parameters
 L = 2*pi;
-N = 128;
+N = 32;
 n = N^2;
 h = L/N;
 
@@ -16,6 +16,7 @@ y(end) = [];
 idx = @(i,j) (j-1)*N + i;
 
 %% initial theta and intrinsic frequencies
+rng(22); % set a seed to make randomness reproducible
 theta0 = 2*pi*rand(n,1); %random values between 0 and 2pi
 omega0 = randn(n,1); %random with normal distribution
 
@@ -51,24 +52,33 @@ a = 0;
 H = @(dtheta) sin(dtheta)+ a*sin(2*dtheta);
 
 % dtheta/dt = f
-K = 10; 
+K = 2.5; 
 f = @(theta, omega, W) omega + K*sum(W.*H(theta.' - theta),2);
 
 %% Time Stepping
 dt = 0.1;
-T = 5;
+T = 15;
 Nt = round(T/dt);
 thetan = theta0;
 Rvals = zeros(Nt+1,1);
 time = (0:Nt)*dt;
 Rvals(1) = R(n, thetan); % Order parameter at initial time
-
+figure;
 for k = 0:Nt
     k1 = f(thetan, omega0, W);
     k2 = f(thetan + 0.5*dt*k1, omega0, W);
     k3 = f(thetan + 0.5*dt*k2, omega0, W);
     k4 = f(thetan + dt*k3, omega0, W);
     thetan = thetan + dt/6*(k1 + 2*k2 + 2*k3 + k4);
+
+    % if k==0 || mod(k,5)==0
+    %    subplot(2,3,(k/5)+1);
+    %    imagesc(x,y,mod(reshape(thetan,N,N),2*pi));
+    %    axis square;
+    %    colorbar;
+    %    colormap(hsv);
+    %    title(['t = ', num2str(k*dt)]);
+    % end
 
     Rvals(k+1) = R(n, thetan); % Order parameter at time step k
 end

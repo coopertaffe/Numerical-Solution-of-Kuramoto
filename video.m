@@ -53,12 +53,12 @@ a = 0;
 H = @(dtheta) sin(dtheta)+ a*sin(2*dtheta);
 
 % dtheta/dt = f
-K = 2.25; 
+K = 1.75; 
 f = @(theta, omega, W) omega + K*sum(W.*H(theta.' - theta),2);
 
 %% Time Stepping
 dt = 0.1;
-T = 50;
+T = 100;
 Nt = round(T/dt);
 thetan = theta0;
 
