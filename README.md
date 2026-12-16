@@ -1,5 +1,5 @@
-# 550 Project
-Synchronization of Spatial Kuramoto model.
+# Synchronization of Spatial Kuramoto model
+Numerical PDEs Project -- Cooper Taffe
 ## Contents
 - `PresentationNoVids.pptx` - Power Point Presentation without Phase value plot videos
 - `images/` - plots of phase values, order parameter and convergence 
