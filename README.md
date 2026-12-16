@@ -8,3 +8,7 @@ Numerical PDEs Project -- Cooper Taffe
 - `loopK.m` - plots order parameter over with different coupling strengths
 - `convergence.m` - shows temporal convergence
 - `spacialstability.m` - shows order parameter for different numbers of oscillators
+
+## References and Ai Disclaimer
+I used the spatial version of the Kuramoto model outlined in Critical synchronization dynamics of the Kuramoto model on connectome and small world graphs by Ódor, G. and Kelling, J. I used Chatgpt to figure out how they were creating the adjancency matrix, W. Chat showed me the Gaussian kernel as well as a Ricker wavelet kernel, which didn’t make it into these results. I coded parameters, equations and the RK4 method myself, but Ai was largely used to create plots and videos. Ai was also used to understand more of the neuroscience context of this model.
+
